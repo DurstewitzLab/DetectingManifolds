@@ -1,0 +1,17 @@
+data/
+*.npy
+*.npz
+*.png
+*.pdf
+*.html
+*.txt
+*.csv
+*.svg
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+*.ico
+*.jld2
+*.pyc
