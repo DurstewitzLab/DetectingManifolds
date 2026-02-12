@@ -1,3 +1,4 @@
+
 import re
 import numpy as np
 import plotly.graph_objects as go
@@ -266,17 +267,18 @@ for surface_id, surf_data in surfaces.items():
 # 4. Update Layout & Camera Settings
 # ============================
 fig.update_layout(
-    title=dict(text="Decision-Making 3D Visualization", font=dict(size=24)),
+    showlegend=False,
     scene=dict(
         xaxis=dict(title='X', range=[0.35, 0.85], backgroundcolor='rgb(230,230,230)', gridcolor='white'),
         yaxis=dict(title='Y', range=[0.35, 0.85], backgroundcolor='rgb(230,230,230)', gridcolor='white'),
         zaxis=dict(title='Z', range=[0.3, 0.7], backgroundcolor='rgb(230,230,230)', gridcolor='white'),
         aspectmode='cube',
-        camera=dict(
-            eye=dict(x=1.5, y=1.5, z=1.2)
-        )
+    camera=dict(
+        eye=dict(x=1.6, y=1.0, z=0.6),
+        up=dict(x=0, y=0, z=1)
+    )
     ),
-    margin=dict(l=0, r=0, b=0, t=50)
+    margin=dict(l=100, r=100, b=100, t=50)
 )
 
 # ===========
@@ -284,7 +286,7 @@ fig.update_layout(
 # 5. Save and Show Plot
 # ============================
 #fig.write_image("Decision-making.png", scale=2)
-#fig.write_image("Decision-making.svg")
+fig.write_image("Decision-making_pretty.svg")
 
 fig.show()  
 #import plotly.io as pio  # should already be imported at top
